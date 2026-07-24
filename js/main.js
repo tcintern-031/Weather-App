@@ -1,12 +1,31 @@
-import { getWeather } from "./api.js";
+import {
+    getWeather,
+    searchCities
+} from "./api.js";
+import {
 
-import { saveCity, getSavedCity } from "./storage.js";
+saveCity,
+getSavedCity,
+
+saveHistory,
+getHistory,
+clearHistory,
+
+saveUnit,
+getUnit
+
+} from "./storage.js";
 
 import {
+
     showLoading,
     hideLoading,
     showError,
-    displayWeather
+    displayWeather,
+displayForecast,
+renderSuggestions,
+    renderHistory
+
 } from "./ui.js";
 
 import { loadTheme } from "./theme.js";
@@ -16,6 +35,12 @@ const cityInput =
 
 const searchBtn =
     document.getElementById("searchBtn");
+
+    let debounce;
+
+    const unitToggle =
+
+document.getElementById("unitToggle");
 
 async function searchWeather() {
 
@@ -30,15 +55,21 @@ async function searchWeather() {
 
     showLoading();
 
-    searchBtn.disabled = true;
-
     try {
 
         const data = await getWeather(city);
 
         displayWeather(data);
+        displayForecast(data);
 
-        saveCity(city);
+saveCity(city);
+
+saveHistory(city);
+
+renderHistory(
+    getHistory(),
+    loadCity
+);
 
     } catch (err) {
 
@@ -47,9 +78,15 @@ async function searchWeather() {
     } finally {
 
         hideLoading();
-
-        searchBtn.disabled = false;
     }
+}
+
+async function loadCity(city){
+
+    cityInput.value = city;
+
+    searchWeather();
+
 }
 
 searchBtn.addEventListener(
@@ -65,16 +102,102 @@ cityInput.addEventListener("keydown", (e) => {
     }
 });
 
-window.addEventListener("DOMContentLoaded", async () => {
+window.addEventListener("DOMContentLoaded",()=>{
 
     loadTheme();
+    unitToggle.textContent =
 
-    const savedCity = getSavedCity();
+`°${getUnit()}`;    
 
-    if (savedCity) {
+    renderHistory(
 
-        cityInput.value = savedCity;
+        getHistory(),
+
+        loadCity
+
+    );
+
+    const savedCity =
+        getSavedCity();
+
+    if(savedCity){
+
+        cityInput.value =
+            savedCity;
 
         searchWeather();
     }
+
+});
+
+document
+
+.getElementById("clearHistory")
+
+.addEventListener("click",()=>{
+
+    clearHistory();
+
+    renderHistory([],loadCity);
+
+});
+
+unitToggle.textContent =
+
+`°${getUnit()}`;
+
+unitToggle.addEventListener("click",()=>{
+
+    const newUnit =
+
+    getUnit()==="C"
+
+    ? "F"
+
+    : "C";
+
+    saveUnit(newUnit);
+
+    unitToggle.textContent=
+
+    `°${newUnit}`;
+
+    if(cityInput.value){
+
+        searchWeather();
+
+    }
+
+});
+
+cityInput.addEventListener("input",()=>{
+
+    clearTimeout(debounce);
+
+    debounce=setTimeout(async()=>{
+
+        const value=
+        cityInput.value.trim();
+
+        if(value.length<2){
+
+            renderSuggestions([],()=>{});
+
+            return;
+
+        }
+
+        const cities=
+        await searchCities(value);
+
+        renderSuggestions(cities,(city)=>{
+
+            cityInput.value=city;
+
+            searchWeather();
+
+        });
+
+    },400);
+
 });

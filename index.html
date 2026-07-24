@@ -15,42 +15,79 @@
 
         <div class="header">
 
-            <h1>🌤️ Weather App</h1>
+    <h1>🌤️ Weather Dashboard</h1>
 
-            <button
-                id="themeToggle"
-                class="theme-btn"
-                type="button"
-                aria-label="Toggle Dark Mode">
-                🌙
-            </button>
+    <div class="header-buttons">
 
-        </div>
+        <button
+            id="unitToggle"
+            class="unit-btn"
+            type="button">
+
+            °C
+
+        </button>
+
+        <button
+            id="themeToggle"
+            class="theme-btn"
+            type="button">
+
+            🌙
+
+        </button>
+
+    </div>
+
+</div>
 
         <!-- Search -->
 
-        <div class="search-box">
+        <div class="search-wrapper">
 
-            <input
-                type="text"
-                id="cityInput"
-                placeholder="Enter city name..."
-                aria-label="Enter city name"
-                autocomplete="off">
+    <div class="search-box">
 
-            <button
-                id="searchBtn"
-                type="button">
-                Search
-            </button>
+        <input
+            type="text"
+            id="cityInput"
+            placeholder="Search city..."
+            autocomplete="off">
 
-        </div>
+        <button id="searchBtn">
+            Search
+        </button>
+
+    </div>
+
+    <ul id="suggestions" class="suggestions"></ul>
+
+</div>
+
+        <div class="history">
+
+    <div class="history-header">
+
+        <h3>Recent Searches</h3>
+
+        <button id="clearHistory">
+            Clear History
+        </button>
+
+    </div>
+
+    <ul id="historyList"></ul>
+
+</div>
 
         <!-- Loading -->
 
-        <p id="loading" class="hidden">
-            Fetching weather...
-        </p>
+        <div id="loading" class="loading hidden">
+
+    <div class="spinner"></div>
+
+    <p>Loading Weather...</p>
+
+</div>
 
         <!-- Error -->
 
@@ -58,26 +95,70 @@
 
         <!-- Weather Card -->
 
-        <section
-            id="weatherCard"
-            class="weather-card hidden">
+       <section
+    id="weatherCard"
+    class="weather-card hidden">
 
-            <h2 id="cityName"></h2>
+    <img
+        id="weatherIcon"
+        src=""
+        alt="Weather">
 
-            <img
-                id="weatherIcon"
-                src="./assets/weather-icon.webp"
-                alt="Weather Icon">
+    <h2 id="cityName"></h2>
 
-            <h3 id="temperature"></h3>
+    <h1 id="temperature"></h1>
 
-            <p id="condition"></p>
+    <p id="condition"></p>
 
-            <p id="humidity"></p>
+    <div class="weather-info">
 
-            <p id="wind"></p>
+        <div class="info-box">
 
-        </section>
+            <span>💧 Humidity</span>
+
+            <strong id="humidity"></strong>
+
+        </div>
+
+        <div class="info-box">
+
+            <span>🌬 Wind</span>
+
+            <strong id="wind"></strong>
+
+        </div>
+
+        <div class="info-box">
+
+            <span>🌡 Feels Like</span>
+
+            <strong id="feelsLike"></strong>
+
+        </div>
+
+        <div class="info-box">
+
+            <span>🕒 Local Time</span>
+
+            <strong id="localTime"></strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="forecast">
+
+    <h2>3-Day Forecast</h2>
+
+    <div
+        id="forecastContainer"
+        class="forecast-container">
+
+    </div>
+
+</section>
 
     </main>
 
